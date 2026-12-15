@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://gusev-flyer.ru/cafe.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -864,4 +864,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+<url><loc>https://gusev-flyer.ru/article-novogodniy-korporativ.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://gusev-flyer.ru/article-novogodnie-kanikuly.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
