@@ -1,0 +1,129 @@
+/* Погодный слой главной: сезонное небо, снег на витринах и бейдж. */
+.hero { position: relative; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hero .container, .hero .hero-visual, .hero .hero-content { position: relative; z-index: 2; }
+
+:root {
+  --sky: rgba(96, 160, 255, .28);
+  --glow: rgba(255, 255, 255, .30);
+}
+:root[data-season="winter"] { --sky: rgba(96, 160, 255, .28); --glow: rgba(255, 255, 255, .30); }
+:root[data-season="spring"] { --sky: rgba(245, 230, 176, .26); --glow: rgba(128, 220, 144, .28); }
+:root[data-season="summer"] { --sky: rgba(255, 206, 110, .30); --glow: rgba(255, 170, 50, .32); }
+:root[data-season="autumn"] { --sky: rgba(205, 127, 74, .28); --glow: rgba(255, 140, 58, .32); }
+
+.hero.wx-season::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  filter: none;
+  animation: none;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(900px 420px at 75% 18%, var(--glow), transparent 65%),
+    linear-gradient(180deg, var(--sky) 0%, transparent 100%);
+}
+
+.glass-card { overflow: visible; }
+.glass-card::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 100%;
+  height: calc(var(--snow, 0) * 18px);
+  background: linear-gradient(180deg, #fff 0%, #edf4fb 100%);
+  border-radius: 60% 60% 35% 35% / 100% 100% 20% 20%;
+  opacity: calc(.30 + var(--snow, 0) * .70);
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, .45));
+  transition: height .8s ease, opacity .8s ease;
+  pointer-events: none;
+}
+.glass-card.melting::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 30%;
+  width: 4px;
+  height: 9px;
+  border-radius: 50% 50% 60% 60%;
+  background: rgba(170, 210, 255, .9);
+  box-shadow: 20px 2px 0 rgba(170, 210, 255, .75), 44px -1px 0 rgba(170, 210, 255, .6);
+  animation: gs-drip 2.2s ease-in infinite;
+  pointer-events: none;
+}
+@keyframes gs-drip {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(54px); opacity: 0; }
+}
+
+.wx-badge {
+  position: absolute;
+  right: min(5vw, 72px);
+  top: 22px;
+  z-index: 5;
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 18, .55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 92, 138, .35);
+  font-size: .98rem;
+  line-height: 1.2;
+  color: #ffd9e4;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+.wx-badge.wx-frozen { border-color: rgba(140, 190, 255, .55); color: #d9ecff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card::before { transition: none; }
+  .glass-card.melting::after { animation: none; display: none; }
+}
+
+/* На узких экранах витрины не прячем, а показываем горизонтальной лентой. */
+@media (max-width: 1140px) {
+  .hero .container { grid-template-columns: 1fr; }
+  .hero .hero-visual {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    min-height: 0;
+    margin: 28px 0 0;
+    padding: 20px 0 8px;
+    overflow: visible;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hero .hero-visual::-webkit-scrollbar { display: none; }
+  .hero .hero-visual::before,
+  .hero .hero-visual::after { display: none; }
+  .hero .hero-visual .glass-card {
+    position: relative;
+    inset: auto;
+    flex: 0 0 250px;
+    width: 250px;
+    scroll-snap-align: start;
+    animation: none;
+    transform: none;
+    --rot: 0deg;
+  }
+  .wx-badge { right: 18px; top: 14px; }
+}
+
+@media (max-width: 640px) {
+  .wx-badge { position: static; margin: 0 24px 12px; width: fit-content; }
+}

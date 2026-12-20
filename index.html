@@ -32,6 +32,7 @@
     <link rel="preload" href="css/style.css" as="style">
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/weather.css?v=1">
     
     <!-- Яндекс.Вебмастер верификация -->
     <meta name="yandex-verification" content="f76b111d88cf6ce9">
@@ -247,6 +248,12 @@
     <main id="main">
 
 <section class="hero">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div class="wx-badge" id="wxBadge" aria-live="polite">
+            <span class="wx-ico">☁</span>
+            <span class="wx-text">погода</span>
+            <span class="wx-temp">…</span>
+        </div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-badge">
@@ -289,7 +296,7 @@
                     <div class="stat"><span class="stat-num">28K</span><span class="stat-label">Жителей</span></div>
                 </div>
             </div>
-            <div class="hero-visual" aria-hidden="true">
+            <div class="hero-visual">
                 <div class="glass-card">
                     <div class="glass-top">
                         <span class="glass-emo"><svg class="ico ico-cart" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4A2 2 0 0 0 9.6 17h7.8a2 2 0 0 0 2-1.6L21 8H6"/></svg></span>
@@ -944,6 +951,7 @@
         </div>
     </footer>
 
+    <script src="js/weather.js?v=1" defer></script>
     <script src="js/main.js?v=6" defer></script>
 
 <!-- Yandex.Metrika counter (deferred) -->
